@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-085052-BAEA-FaalRootHomomorphismOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a marked graph pair $A=(G,B)$, set\n$$C_B(G;x,y)=\\sum_{K\\subseteq V(G),\\ K\\text{ a clique}} x^{|K|}y^{|K\\cap B|}.$$\nFor each real $y\\in[0,1]$, let $\\zeta_A(y)$ be the greatest negative real zero in $x$ of $C_B(G;x,y)$, with value $-\\infty$ when there is no negative real zero.\n\nCan these root values induce a partial order compatible with rooted graph homomorphisms? For the pointwise weak comparison on mutual rooted homomorphism classes, the precise question is whether there exists an antisymmetric relation $R$ such that for every pair of marked graphs $A,A'$, if $\\zeta_A(y)\\le\\zeta_{A'}(y)$ for all $y\\in[0,1]$, then $R([A],[A'])$. This is the antisymmetry requirement for a partial order retaining all these comparisons.",
+          "title": "Teimoori Faal’s Open Problem 6, first question, on the homomorphism order and largest negative clique roots",
+          "value": "This determines whether the largest negative roots distinguish mutual rooted homomorphism classes sufficiently to support antisymmetry of their pointwise comparison."
+        },
+        "zh": {
+          "statement": "对带标记图对 $A=(G,B)$，定义\n$$C_B(G;x,y)=\\sum_{K\\subseteq V(G),\\ K\\text{ 为团}}x^{|K|}y^{|K\\cap B|}.$$\n对每个实数 $y\\in[0,1]$，令 $\\zeta_A(y)$ 为 $C_B(G;x,y)$ 关于 $x$ 的最大负实根。没有负实根时，取值 $-\\infty$。\n\n这些根值能否诱导与带标记图同态相容的偏序？按根函数的逐点弱比较，具体问题是在互有带标记图同态的等价类上，是否存在反对称关系 $R$，使得任意带标记图对 $A,A'$ 满足如下条件：若对一切 $y\\in[0,1]$ 都有 $\\zeta_A(y)\\le\\zeta_{A'}(y)$，则 $R([A],[A'])$。保留所有这些比较的偏序必须满足这一反对称性要求。",
+          "title": "Teimoori Faal 的开放问题 6 第一问：同态序与团多项式的最大负根",
+          "value": "该问题检验最大负根函数能否区分互有带标记图同态的等价类，从而使逐点比较满足反对称性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hossein Teimoori Faal"
+        ],
+        "locator": "arXiv:2602.24151v1, §7, Open Problems, item 6, first question (p. 18). Definition 2.1 and §2.3 (p. 4) specify the polynomial and root convention.",
+        "path": "README.md",
+        "prior_credit": "Teimoori Faal posed the question in the cited preprint. The pinned TrureTuring formalization gives two singleton-marked connected graphs with mutual root comparisons for all positive real parameters and no homomorphism in one direction. Their bivariate polynomials coincide, which also gives both comparisons at y = 0.",
+        "revision": "2940323724d56b4303b09d61e9877a9fe2ed301a",
+        "sha256": "2dcc4f55b5c147d47ea1182bb13bb17eb493a16e393664b852dcc6603d23c9c1"
+      },
+      "state": "preparing",
+      "target_digest": "ce05780e2486518bb380f9bfde9f3874ff27cde36c23747a1c43c8d41c82277e"
+    }
+  }
 }
