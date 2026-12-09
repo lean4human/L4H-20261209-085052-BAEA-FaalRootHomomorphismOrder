@@ -31,11 +31,11 @@
         "locator": "arXiv:2602.24151v1, §7, Open Problems, item 6, first question (p. 18). Definition 2.1 and §2.3 (p. 4) specify the polynomial and root convention.",
         "path": "README.md",
         "prior_credit": "Teimoori Faal posed the question in the cited preprint. The pinned TrureTuring formalization gives two singleton-marked connected graphs with mutual root comparisons for all positive real parameters and no homomorphism in one direction. Their bivariate polynomials coincide, which also gives both comparisons at y = 0.",
-        "revision": "2940323724d56b4303b09d61e9877a9fe2ed301a",
-        "sha256": "2dcc4f55b5c147d47ea1182bb13bb17eb493a16e393664b852dcc6603d23c9c1"
+        "revision": "4d868a45fdce9d3daf4e2a30b5df14d6580eea94",
+        "sha256": "3c0fddf5c3e8974f5c8da65939a6b579ec6b17f2b418ca17ba86e8a341404854"
       },
       "state": "preparing",
-      "target_digest": "ce05780e2486518bb380f9bfde9f3874ff27cde36c23747a1c43c8d41c82277e"
+      "target_digest": "727b82a5a9b0027355d6b537f0388f9c3b1f2dc4346aff6ac2858f319c25fb5b"
     }
   }
 }
