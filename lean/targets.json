@@ -24,6 +24,30 @@
           "value": "该问题检验最大负根函数能否区分互有带标记图同态的等价类，从而使逐点比较满足反对称性。"
         }
       },
+      "review": {
+        "boundary_cases": "The interval includes y=0 and y=1. At y=0 terms with a positive marked-vertex exponent vanish, and at y=1 all clique terms have their ordinary weights. If there are no negative real zeros on the left, the comparison at that y holds automatically. If only the right negative-root set is empty, the comparison fails.",
+        "correspondence": {
+          "conclusion": "There is a single antisymmetric relation on the quotient, and it contains the indicated comparison of classes whenever the two chosen representatives compare pointwise.",
+          "correspondence": "At each fixed y, evaluation at x=0 is 1, so each negative-real-root set is finite. If the left set is nonempty, the existence of a right root above each left root is equivalent to the weak comparison of their maxima. An empty left set gives bottom. The implication in the target maps each comparison of representatives to their classes.",
+          "definitions": "A graph is a SimpleGraph on Fin n with an arbitrary marked finset. Its clique sum includes the empty clique. Root comparison tests real negative zeros at each real y in the closed unit interval. A rooted homomorphism preserves adjacency and sends marked vertices into marked vertices. The quotient identifies pairs with such maps in both directions.",
+          "hypotheses": "Both marked graphs are arbitrary finite simple graphs, with arbitrary vertex subsets. The comparison is weak, uses the full interval [0,1], and takes an empty negative-root set as bottom.",
+          "reviewer": "site-review-dqUah9K2l6wujhoF6ZcteAztvJkMCY-WZQPiXEe4Muw",
+          "scope": "Item 6 asks whether roots induce a homomorphism-compatible partial order. The frozen reading uses all pointwise weak comparisons and tests the necessary antisymmetry condition on mutual rooted homomorphism classes. The second question of item 6 separately asks for a classification of minimal obstructions.",
+          "source_statement": "Hossein Teimoori Faal, A Bivariate B-Restricted Clique Polynomial: From Local Neighborhoods to Global Expansion, arXiv:2602.24151v1, §7, Open Problems item 6, first question, p. 18. The graph conventions are on p. 3. Definition 2.1 and §2.3 are on p. 4."
+        },
+        "dependencies": "The target uses Mathlib's complex arithmetic, SimpleGraph cliques, and finite-set powersets, together with Lean's setoid quotient. The cited TrureTuring declarations provide prior-solution evidence and a proof dependency for the candidate Solution.lean.",
+        "domains": "Graph orders lie in ℕ and vertex sets are Fin n. Marks are finsets of vertices. The polynomial is evaluated in ℂ, with real root and parameter variables embedded into ℂ. The candidate relation is on the quotient of the marked graphs.",
+        "evidence": {
+          "audit_sha256": "8924b1551b042a947899feb75dcdc36f916c3a83b4efd6ed5625a8afa6c2b5f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "79e3d67290e721661ebcdab1f85f861734fc3a8408926f0924cc0348c071f275"
+        },
+        "nonvacuity": "The marked six-cycle and the marked five-cycle with one leaf both have polynomial 1+(5+y)x+(4+2y)x². The discriminant is y²+2y+9 and the coefficients ensure two negative roots for all y in [0,1]. The odd cycle prevents the second graph from mapping to the first, so the equal root profiles compare in both directions on distinct classes.",
+        "preparer": "site-publication-2940323724d56b4303b09d61e9877a9fe2ed301a",
+        "reviewer": "site-review-dqUah9K2l6wujhoF6ZcteAztvJkMCY-WZQPiXEe4Muw",
+        "source_sha256": "2dcc4f55b5c147d47ea1182bb13bb17eb493a16e393664b852dcc6603d23c9c1",
+        "target_digest": "ce05780e2486518bb380f9bfde9f3874ff27cde36c23747a1c43c8d41c82277e"
+      },
       "source": {
         "authors": [
           "Hossein Teimoori Faal"
@@ -34,7 +58,7 @@
         "revision": "2940323724d56b4303b09d61e9877a9fe2ed301a",
         "sha256": "2dcc4f55b5c147d47ea1182bb13bb17eb493a16e393664b852dcc6603d23c9c1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ce05780e2486518bb380f9bfde9f3874ff27cde36c23747a1c43c8d41c82277e"
     }
   }
