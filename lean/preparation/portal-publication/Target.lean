@@ -13,7 +13,7 @@ structure FaalMarkedGraph where
 noncomputable def faalCliqueEval (A : FaalMarkedGraph) (x y : ℂ) : ℂ := by
   classical
   exact ∑ K ∈ (Finset.univ : Finset (Fin A.order)).powerset.filter
-    (fun K => A.graph.IsClique (K : Set (Fin A.order))),
+    (fun K : Finset (Fin A.order) => A.graph.IsClique (K : Set (Fin A.order))),
     x ^ K.card * y ^ (K ∩ A.mark).card
 
 def faalRootedHom (A B : FaalMarkedGraph) : Prop :=
