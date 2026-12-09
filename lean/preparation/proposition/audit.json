@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Fin 0 gives the empty graph. Finset also allows the empty mark and the full vertex set, as in Remark 2.2.",
+      "clause": "finite-marked-graphs",
+      "conclusion": "Choosing a bijection from any finite vertex set to Fin n transports both adjacency and the mark into this domain.",
+      "definitions": "SimpleGraph gives a symmetric loopless adjacency relation, and a Finset of vertices specifies the marked subset.",
+      "dependencies": "The graph domain uses Mathlib SimpleGraph and the standard finite types Fin and Finset.",
+      "hypotheses": "The source announces finite simple undirected graphs in §2. The mark is arbitrary, with no connectivity or nonemptiness assumption.",
+      "nonvacuity": "A six-vertex graph with mark {1} is in the domain. Both examples used in the disproof lie in this domain.",
+      "quantifiers": "The final implication ranges over every ordered pair of finite marked graphs, each with its own natural-number vertex count.",
+      "scope_and_credit": "The graph convention is Teimoori Faal's §2, p. 3. Arbitrary marked subsets are used in Definition 2.1, p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty clique survives the filter and contributes 1, including at x=0 or y=0. At y=0 an unmarked clique still contributes its x monomial.",
+      "clause": "clique-polynomial",
+      "conclusion": "Each clique contributes exactly x to its cardinality power times y to its marked-intersection cardinality power.",
+      "definitions": "The powerset lists every subset once. IsClique selects pairwise adjacent sets, and the exponents count all vertices and just the marked vertices.",
+      "dependencies": "Mathlib supplies finite-set intersection, powerset, clique predicates and the finite sum over complex values.",
+      "hypotheses": "Finiteness makes the clique sum finite. Complex evaluation restricts to the real polynomial value at the embedded real root and parameter.",
+      "nonvacuity": "The constant term is 1. A marked singleton contributes xy, and a singleton outside the mark contributes x.",
+      "quantifiers": "For every marked graph and pair of complex inputs the evaluator sums over each vertex subset that is a clique.",
+      "scope_and_credit": "The sum is Definition 2.1 on p. 4. Example 2.3 on the same page explicitly includes the empty-clique term.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty left set imposes no requirement at that y. A nonempty left set and empty right set violate the condition. Both y=0 and y=1 are quantified.",
+      "clause": "largest-negative-root-comparison",
+      "conclusion": "For a nonempty left set, applying the condition to its maximum proves the weak inequality. Conversely the right maximum witnesses the condition for every left root when the maxima are ordered.",
+      "definitions": "Fix y. Both root sets are finite because the evaluations have constant term 1 as polynomials in x, so every nonempty set has a greatest element.",
+      "dependencies": "The comparison uses the preceding clique evaluation and the real order. Finiteness of zeros follows from elementary univariate polynomial theory.",
+      "hypotheses": "The interval is closed, and each tested root is strictly negative. Injectivity of the real embedding identifies the zero equation with real evaluation.",
+      "nonvacuity": "For an unmarked one-vertex graph the polynomial is 1+x for all y, so the tested negative root is −1 throughout the interval.",
+      "quantifiers": "At every real y with 0≤y≤1, each negative real root r on the left must have some negative real root s on the right satisfying r≤s.",
+      "scope_and_credit": "Section 2.3, p. 4, defines the largest negative root and the bottom convention. The frozen manuscript uses their pointwise weak comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The marking condition is vacuous for an empty source mark. For singleton marks it sends the distinguished source vertex to the distinguished target vertex.",
+      "clause": "rooted-homomorphism-classes",
+      "conclusion": "Identity and composition preserve the mark condition, and the two-direction requirement is symmetric. The quotient therefore expresses the manuscript's classes.",
+      "definitions": "SimpleGraph.Hom preserves adjacency. The marking condition is f(B) contained in D. The setoid relates graphs when both directions hold.",
+      "dependencies": "Mathlib SimpleGraph.Hom provides identity and composition. Lean Setoid and Quotient give equality of the corresponding classes.",
+      "hypotheses": "The first question concerns rooted pairs. The manuscript interprets a root as a marked subset and requires preservation of its vertices under the map.",
+      "nonvacuity": "The identity preserves the mark on every pair. A map from the five-cycle with a leaf into the six-cycle would induce a two-coloring of the odd cycle, so those classes differ.",
+      "quantifiers": "For each ordered pair the predicate asks for one graph homomorphism mapping every marked source vertex into the target mark. Equivalence requires the two directions.",
+      "scope_and_credit": "The quotient and marked-subset convention spell out the reading of Teimoori Faal's rooted graph pairs on p. 18. The weighted result in §6.3 assumes surjectivity and is a separate statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When two representatives have identical profiles, including at the endpoints, the containment condition forces both directions. Antisymmetry then forces equality of their classes.",
+      "clause": "antisymmetric-extension",
+      "conclusion": "A relation satisfying both properties would be an antisymmetric extension on the quotient. Equal profiles on different classes preclude this, whichever orientation labels the comparisons.",
+      "definitions": "Antisymmetry forces equality if the relation holds in both directions. The containment condition sends each root comparison to the corresponding ordered pair of classes.",
+      "dependencies": "The target uses the previously defined quotient and comparator. The counterexample combines a finite clique enumeration with the odd closed walk obstruction to a two-coloring.",
+      "hypotheses": "The antecedent is pointwise weak comparison on all of [0,1]. Every partial order retaining these comparisons has both properties in the target.",
+      "nonvacuity": "The two marked graphs in the counterexample compare both ways because their clique polynomials agree for every x and y. Composing a map from the odd-cycle graph with a two-coloring of the even cycle is impossible.",
+      "quantifiers": "A single relation is chosen before the universal requirements on classes and on ordered pairs of marked graph representatives.",
+      "scope_and_credit": "Teimoori Faal posed the first question of item 6. TrureTuring's fixed FaalRootOrder.result supplies the counterexample on its own connected positive-parameter domain. The second question asks for minimal obstructions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "79e3d67290e721661ebcdab1f85f861734fc3a8408926f0924cc0348c071f275",
+  "repository": "lean4human/L4H-20261209-085052-BAEA-FaalRootHomomorphismOrder",
+  "reviewer_operation": "site-review-dqUah9K2l6wujhoF6ZcteAztvJkMCY-WZQPiXEe4Muw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared the frozen manuscript and target with the archived arXiv:2602.24151v1, p. 3, p. 4 Definition 2.1 and §2.3, and p. 18 §7 item 6. Fin n models every finite simple graph up to relabeling, and the clique sum and pointwise order use the source's exact weights, real parameter interval, and empty-root convention. The question in print leaves the order construction implicit. The manuscript specifies pointwise weak comparison and mutual rooted homomorphism classes. Every partial order retaining all those comparisons would satisfy the antisymmetry clause, so its failure resolves the first question in this stated reading. The second sentence asks for a separate classification. The source lists the first question as open. The counterexample is credited to the fixed TrureTuring result with the endpoint correspondence explained separately.",
+  "source_digest": "2dcc4f55b5c147d47ea1182bb13bb17eb493a16e393664b852dcc6603d23c9c1",
+  "target_id": "proposition"
+}
