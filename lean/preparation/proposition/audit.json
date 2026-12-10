@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 0 时只有空图及空标记。对 n > 0，可取空标记、满标记和任意中间子集，允许有孤立点与多个连通分支。",
+      "clause": "marked-pairs",
+      "conclusion": "每个纸面图对都能在 Lean 中用顶点编号表示，而每个 Lean 图对都给出同一类纸面对象。换编号时标记与邻接可一同传送。",
+      "definitions": "Fin n 表示任意 n 元顶点集的一种编号。SimpleGraph 的无环对称邻接给出简单无向图，Finset 字段表示无顺序且无重复的标记子集。",
+      "dependencies": "该结构使用 Lean 的自然数和有限类型以及 Mathlib 的 SimpleGraph 与 Finset。有限图可编号只需有限性。",
+      "hypotheses": "印刷第 3 页 §2 从有限简单无向图及 B ⊆ V 出发。冻结陈述对连通性、图的大小或标记个数均无额外前提。",
+      "nonvacuity": "单个未标记顶点和单个已标记顶点已给出不同的有效图对。归档反例则在两个带单标记的六顶点图上实例化同一域。",
+      "quantifiers": "图对的顶点数 n 遍历全部自然数，标记集合遍历 Fin n 的所有有限子集。最终的包含条件对两个图对分别全称量化。",
+      "scope_and_credit": "有限无向简单图和任意顶点子集来自 Faal 的 §2。印刷第 18 页第一问中的 rooted graph pairs 在冻结题面中采用这种带标记图对。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空团始终通过 IsClique 筛选，两个零次幂的积为 1。y = 0 只保留无标记顶点的项，y = 1 保留每个团的项。整个顶点集为空时只有空团项。",
+      "clause": "clique-evaluation",
+      "conclusion": "求值结果是定义 2.1 中的 C_B(G;x,y)。印刷第 4 页 §2.1 的空团约定和定义 2.1 的全团求和共同给出常数项 1。",
+      "definitions": "幂集枚举所有有限顶点子集。IsClique 检查不同顶点两两邻接。两个指数分别是 K.card 和 (K ∩ A.mark).card，与定义 2.1 的两个指数相同。",
+      "dependencies": "Mathlib 的有限集幂集、交集、基数及团谓词提供枚举与计数。复数的自然数次幂给出求值，根比较沿实数嵌入使用此函数。",
+      "hypotheses": "原定义只要求图与标记集。有限性保证求和有限，复数求值在实数输入时保留相应实多项式的值。",
+      "nonvacuity": "第 4 页例 2.3 的二标记三角形有三个不同团大小的非恒定项。按 Lean 公式计数可得 1+x(1+2y)+x²(2y+y²)+x³y²。",
+      "quantifiers": "固定图对与参数 x、y 后，每个顶点子集 K 经团条件筛选后恰好求和一次。根比较只使用其中的实参数取值。",
+      "scope_and_credit": "此式对应 Faal 的定义 2.1，常数项由同页 §2.1 及例 2.3 交叉核对。第 6 节的额外顶点权重属于另一多项式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "两侧空根集时对应 −∞ ≤ −∞。仅左侧无根时比较成立，仅右侧无根时比较失败。重根只作为一个零点使用，x = 0 排除在外。",
+      "clause": "negative-roots",
+      "conclusion": "左侧有根时，对其最大根应用见证规则，便有左侧最大根 ≤ s ≤ 右侧最大根。反过来，只要左侧有根且最大根不等式成立，取右侧最大根即可见证每个 r。",
+      "definitions": "印刷第 4 页 §2.3 将负根定义为 x 的严格负实零点，非空时取最大值，空集时取 −∞。Lean 以严格负的实数 r、s 和复数中的零等式编码同一零点条件。",
+      "dependencies": "团多项式在每个固定参数处的常数项为 1。非零实多项式的零点有限，非空有限实数集有最大元。实数嵌入复数后零等式等价。",
+      "hypotheses": "两个区间不等式都是弱不等式，故端点参与比较。只有 r < 0 且左式确为零才需给出见证，见证 s 也需满足严格负与右式为零。",
+      "nonvacuity": "未标记单点与两个未标记孤立点的最大根分别为 −1 和 −1/2，任意 y 都给出单向比较。空图的常数多项式可检验空根集的另一种情形。",
+      "quantifiers": "对每个实 y，若 0 ≤ y ≤ 1，则对左侧每个负实零点 r 都要求存在右侧的负实零点 s。s 可随 y 与 r 变化。",
+      "scope_and_credit": "根的闭区间、取最大值与无根约定来自 Faal 的 §2.3。用逐点弱不等式比较两个根函数是冻结稿对第 6 题第一问采用的具体解释。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "源标记为空时成员条件空真，源有标记而目标无标记时成员条件不可能成立。空源图给出唯一的空顶点函数。",
+      "clause": "marked-homomorphism",
+      "conclusion": "Lean 的存在式与冻结稿的 rooted homomorphism 定义等价。该定义用于检验一个方向的同态是否存在，并可由恒等映射和复合得到自反性与传递性。",
+      "definitions": "SimpleGraph 的 →g 类型给出保邻接的顶点函数。附加的成员条件逐点表达冻结稿中的 f(B) ⊆ D，这里纸面 B 和 D 分别是源标记和目标标记。",
+      "dependencies": "保边性由 Mathlib 的图同态类型携带，标记映入由 Finset 成员条件给出。该定义对团多项式和值域无额外依赖。",
+      "hypotheses": "映射只承担保边与标记映入条件。印刷第 16 页 §6.3 的满射、标记集像相等与诱导权重是该节单列的假设。",
+      "nonvacuity": "从未标记单点到已标记单点的唯一顶点映射满足条件。反向的唯一顶点映射不能满足标记映入，因此该条件确实约束映射。",
+      "quantifiers": "对给定源图对 A 与目标图对 B，存在一个从 A 到 B 的保边映射 f，且对 A 的每个标记顶点 v 都有 f(v) 属于 B 的标记集。",
+      "scope_and_credit": "Faal 在印刷第 18 页第一问中提出与图同态的相容性。冻结稿明确选择保边及标记映入约定，将它与 §6.3 带权满射的讨论区分开。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "即使顶点数不同也可等价。例如未标记的单点图和两孤立点图双向都有带标记同态。它们的最大负根分别为 −1 与 −1/2，说明比较应先在代表元上给出。",
+      "clause": "mutual-homomorphism",
+      "conclusion": "Quotient.mk 表示冻结稿中的 [A]。两个代表元的商类相等恰对应双向存在带标记同态。",
+      "definitions": "faalRootedHomSetoid 将两个方向的存在式合取。恒等映射给自反性，交换二者给对称性，两次同向复合给传递性。",
+      "dependencies": "取商依赖 faalRootedHom、Mathlib 的图同态恒等和复合，以及 Lean 的 Setoid 和 Quotient。复合保持标记映入。",
+      "hypotheses": "等价的全部条件是两个方向都保边且将源标记映入目标标记。两个映射可为不同函数，也可复合出不同于恒等的映射。",
+      "nonvacuity": "任何图对都与自身等价。带叶五环无法映入二分的六环，因此即使两图的根函数相同，归档反例的两个图对仍在不同商类。",
+      "quantifiers": "任意两个图对之间，分别在两个方向存在带标记同态时，代表元等价。两个见证映射可以独立选择。",
+      "scope_and_credit": "双向带标记同态取商由冻结稿明示。Faal 在第 18 页提出与同态相容的偏序问题，原问的文字未指定这种商。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "a = b 时反对称性的等式已成立。a ≠ b 时同时纳入两个方向才会冲突，单方向的 R 可保留。",
+      "clause": "antisymmetry",
+      "conclusion": "两个方向的 R 都成立时，结论为同态商类相等。任何包含全部比较的偏序必定满足这个反对称性条件。",
+      "definitions": "R 是同一个商类型上取两个参数的 Prop 值关系。反对称性式子中的等号比较的是商类。",
+      "dependencies": "该式依赖互有带标记同态的商和关系的包含条件。要产生具体矛盾，还需要两个方向的比较和商类不等。",
+      "hypotheses": "反对称性的前件为 R a b 与 R b a。目标的下一合取项要求 R 保留每个代表元对产生的根比较。",
+      "nonvacuity": "两个反例的多项式相同，提供双向比较。奇环排除五环图到六环图的保边映射，故这两个商类不同，反对称性要求产生矛盾。",
+      "quantifiers": "先存在一个关系 R，再对商类型中的任意 a、b 全称量化。两个方向的 R 同时成立才要求 a = b。",
+      "scope_and_credit": "冻结稿将所问偏序的必要条件写成反对称关系的存在性。Faal 是第一问的提问者，归档反例沿用固定 TrureTuring 形式化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "y = 0 或 y = 1 的任一失败都足以使前件失败。两个函数逐点相等时，同一全称条件分别强制 R 的两个方向。",
+      "clause": "comparison-inclusion",
+      "conclusion": "只要整个区间的比较成立，便有从左商类到右商类的 R。代表元全称量化使这一要求无需先在商上构造根函数。",
+      "definitions": "faalRootCompare 在图对代表元上计算根比较。关系应用的两个参数顺序对应原稿的 R([A],[A'])，由 Quotient.mk 构造。",
+      "dependencies": "该式组合负根见证定义和互有同态的取商。归档反例的两个比较依赖多项式恒等，类不等依赖奇环和六环可二着色。",
+      "hypotheses": "前件为逐点弱比较。各点比较使用严格负的实根，空根集按底值解释。原稿保留根值相等的情形。",
+      "nonvacuity": "取均只标记顶点 1 的六环和带叶五环。二元多项式在所有参数下重合，每侧以同一负根作另一侧见证，得到两个实际的比较实例。",
+      "quantifiers": "对每个有序图对 A、B 全称量化。比较前件要求整个闭区间上的所有 y 同时满足左 ≤ 右。一个共同的 R 接收由所有这些前件成立的有序对。",
+      "scope_and_credit": "保留全部逐点弱比较是冻结稿对 Faal 第一问的明示选择。第 18 页第 6 题第二问另问如何分类极小障碍。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "965de4cf5bf8b54baaed9e9153de80d87dd5e60d00db00921fd26fd01e96cd0f",
+  "repository": "lean4human/L4H-20261209-085052-BAEA-FaalRootHomomorphismOrder",
+  "reviewer_operation": "site-review-CorGcaPYroaH-9cMqmaoTstBWM8dQf1O596MwZghZfU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "我从原 PDF 核对了标题、署名、印刷页码与两个子问。首页署名为 Hossein Teimoori Faal，标记为 arXiv:2602.24151v1，27 Feb 2026。第 18 页 §7 第 6 题第一问的 PDF 文本读作 “Does ζG(B) induce a partial order on rooted graph pairs (G,B) compatible with graph homomorphisms?”，下一句另问极小障碍分类。印刷第 3 页 §2 和第 4 页 §§2.1–2.3 分别给出图与标记、全部团与空团、固定实参数与最大负实根。冻结稿明示保边且标记映入的同态、互有同态的取商及代表元的逐点弱比较，将第一问落实为任何保留这些比较的偏序必有的反对称性。七条逐项覆盖此冻结陈述的域、定义、比较前件及关系结论，含闭区间两端和空根集。第 6 题第二问以及 §6.3 的带权满射结论各有独立范围。冻结稿将原始提问归于 Faal，将反例归于固定版本的 TrureTuring。",
+  "source_digest": "3c0fddf5c3e8974f5c8da65939a6b579ec6b17f2b418ca17ba86e8a341404854",
+  "target_id": "proposition"
+}

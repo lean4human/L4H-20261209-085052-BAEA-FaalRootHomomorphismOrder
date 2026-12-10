@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each pair consists of a finite simple undirected graph $G$ and an arbitrary marked subset $B\\subseteq V(G)$.",
+      "id": "marked-pairs",
+      "lean_fragment": "structure FaalMarkedGraph where\n  order : ℕ\n  graph : SimpleGraph (Fin order)\n  mark : Finset (Fin order)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a marked graph pair $A=(G,B)$, set\n$$C_B(G;x,y)=\\sum_{K\\subseteq V(G),\\ K\\text{ a clique}} x^{|K|}y^{|K\\cap B|}.$$",
+      "id": "clique-evaluation",
+      "lean_fragment": "  exact ∑ K ∈ (Finset.univ : Finset (Fin A.order)).powerset.filter\n    (fun K : Finset (Fin A.order) => A.graph.IsClique (K : Set (Fin A.order))),\n    x ^ K.card * y ^ (K ∩ A.mark).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real $y\\in[0,1]$, let $\\zeta_A(y)$ be the greatest negative real zero in $x$ of $C_B(G;x,y)$, with value $-\\infty$ when there is no negative real zero.",
+      "id": "negative-roots",
+      "lean_fragment": "def faalRootCompare (A B : FaalMarkedGraph) : Prop :=\n  ∀ y : ℝ, 0 ≤ y → y ≤ 1 →\n    ∀ r : ℝ, r < 0 → faalCliqueEval A (r : ℂ) (y : ℂ) = 0 →\n      ∃ s : ℝ, s < 0 ∧ faalCliqueEval B (s : ℂ) (y : ℂ) = 0 ∧ r ≤ s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A rooted homomorphism $(G,B)\\to(H,D)$ is an adjacency-preserving map $f$ with $f(B)\\subseteq D$.",
+      "id": "marked-homomorphism",
+      "lean_fragment": "def faalRootedHom (A B : FaalMarkedGraph) : Prop :=\n  ∃ f : A.graph →g B.graph, ∀ v ∈ A.mark, f v ∈ B.mark",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Identify pairs admitting rooted homomorphisms in both directions and write $[A]$ for the class of $A$.",
+      "id": "mutual-homomorphism",
+      "lean_fragment": "def faalRootedHomSetoid : Setoid FaalMarkedGraph where\n  r A B := faalRootedHom A B ∧ faalRootedHom B A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the precise question is whether there exists an antisymmetric relation $R$",
+      "id": "antisymmetry",
+      "lean_fragment": "  ∃ R : Quotient faalRootedHomSetoid → Quotient faalRootedHomSetoid → Prop,\n    (∀ a b, R a b → R b a → a = b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every pair of marked graphs $A,A'$, if $\\zeta_A(y)\\le\\zeta_{A'}(y)$ for all $y\\in[0,1]$, then $R([A],[A'])$.",
+      "id": "comparison-inclusion",
+      "lean_fragment": "    (∀ A B : FaalMarkedGraph, faalRootCompare A B →\n      R (Quotient.mk faalRootedHomSetoid A) (Quotient.mk faalRootedHomSetoid B))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d868a45fdce9d3daf4e2a30b5df14d6580eea94",
+  "reading": {
+    "en": {
+      "contribution": "The frozen statement asks whether all pointwise weak root comparisons on the closed unit interval can be retained by an antisymmetric relation on mutual marked-homomorphism classes. The archived counterexample uses a six-cycle and a five-cycle with a pendant vertex, each with one marked vertex. Their bivariate polynomials agree, so the comparison holds in both directions, including at y = 0. The five-cycle rules out a homomorphism to the bipartite six-cycle, so the classes are distinct.",
+      "credit": "Hossein Teimoori Faal posed the question in A Bivariate B-Restricted Clique Polynomial: From Local Neighborhoods to Global Expansion, arXiv:2602.24151v1, 27 February 2026, printed p. 18, §7, Open Problems 6, first question. The definitions are on printed pp. 3–4. The archived disproof adapts the counterexample from TrureTuring’s FaalRootOrder formalization at 837f9c718ae0607cf45876459311ba4677717d22 to the frozen comparison on [0,1].",
+      "motivation": "The bivariate clique polynomial counts cliques by size and by how many of their vertices lie in a marked set. The first question of Open Problem 6 asks whether its largest negative root can induce an order compatible with graph homomorphisms between marked pairs.",
+      "statement": "For a marked graph pair $A=(G,B)$, set\n$$C_B(G;x,y)=\\sum_{K\\subseteq V(G),\\ K\\text{ a clique}} x^{|K|}y^{|K\\cap B|}.$$\nFor each real $y\\in[0,1]$, let $\\zeta_A(y)$ be the greatest negative real zero in $x$ of $C_B(G;x,y)$, with value $-\\infty$ when there is no negative real zero.\n\nCan these root values induce a partial order compatible with rooted graph homomorphisms? For the pointwise weak comparison on mutual rooted homomorphism classes, the precise question is whether there exists an antisymmetric relation $R$ such that for every pair of marked graphs $A,A'$, if $\\zeta_A(y)\\le\\zeta_{A'}(y)$ for all $y\\in[0,1]$, then $R([A],[A'])$. This is the antisymmetry requirement for a partial order retaining all these comparisons.",
+      "title": "Teimoori Faal’s Open Problem 6, first question, on the homomorphism order and largest negative clique roots"
+    },
+    "zh": {
+      "contribution": "冻结题面考察互有带标记同态的等价类上，能否用反对称关系保留闭区间上的全部逐点弱根比较。归档反例取六环和添一个叶顶点的五环，各标记一个顶点。两者的二元多项式相同，故在整个区间上可双向比较，包括 y = 0。五环无法映入二分的六环，因此两个图对属于不同的等价类。",
+      "credit": "Hossein Teimoori Faal 在 2026 年 2 月 27 日的 arXiv:2602.24151v1 印刷第 18 页 §7 开放问题第 6 题第一问提出此问题。印刷第 3–4 页给出图、团多项式和根的定义。归档否证采用 TrureTuring 固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 FaalRootOrder 反例，并将比较落实到冻结题面的 [0,1]。",
+      "motivation": "二元团多项式按团的大小和团内标记顶点的个数计数。论文开放问题第 6 题第一问考察最大负根能否在带标记图对上诱导与图同态相容的偏序。",
+      "statement": "对带标记图对 $A=(G,B)$，定义\n$$C_B(G;x,y)=\\sum_{K\\subseteq V(G),\\ K\\text{ 为团}}x^{|K|}y^{|K\\cap B|}.$$\n对每个实数 $y\\in[0,1]$，令 $\\zeta_A(y)$ 为 $C_B(G;x,y)$ 关于 $x$ 的最大负实根。没有负实根时，取值 $-\\infty$。\n\n这些根值能否诱导与带标记图同态相容的偏序？按根函数的逐点弱比较，具体问题是在互有带标记图同态的等价类上，是否存在反对称关系 $R$，使得任意带标记图对 $A,A'$ 满足如下条件：若对一切 $y\\in[0,1]$ 都有 $\\zeta_A(y)\\le\\zeta_{A'}(y)$，则 $R([A],[A'])$。保留所有这些比较的偏序必须满足这一反对称性要求。",
+      "title": "Teimoori Faal 的开放问题 6 第一问：同态序与团多项式的最大负根"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085052-BAEA-FaalRootHomomorphismOrder",
+  "review_scope": {
+    "boundary_cases": "y = 0 时带标记顶点的团项消失，指数为零的项保持原值，因而得到删去标记顶点后的普通团多项式。y = 1 时得到整个图的普通团多项式。空图和全标记图在 y = 0 时给出常数 1。仅左侧无负根以及两侧都无负根时，比较成立。仅右侧无负根时，比较失败。",
+    "correspondence": {
+      "conclusion": "询问是否存在一个商类型上的关系 R。R 对任意两个商类都须满足反对称性，并须包含由任意代表元对的逐点弱比较给出的商类有序对。任何保留这些比较的偏序都满足这两个条件。",
+      "correspondence": "用 Fin n 枚举任意有限顶点集。每个固定实参数下，团求和的常数项为 1，因而负实零点有限。左侧有负根时，以其最大根应用 Lean 的见证规则，即得两最大值的弱不等式。反向可用右侧最大负根作每个左侧负根的见证。左侧空根集对应 −∞，全称前件空真。右侧单独为空时无见证。取商和反对称性分别由 faalRootedHomSetoid 和 wishpool_target_prop 表达。",
+      "definitions": "印刷第 3 页 §2 规定有限无向简单图及顶点子集。第 4 页定义 2.1 对所有团求和，加上空团项 1。第 4 页 §2.3 对固定实参数取最大负实根，并以 −∞ 处理空根集。冻结稿以保边并将源标记映入目标标记的映射定义带标记同态，以双向存在同态定义图对的等价类。",
+      "hypotheses": "图的顶点数可为零，每对图均可任取标记子集。条件是对所有实 y 满足 0 ≤ y ≤ 1，左侧的最大负实根不超过右侧。根见证限于严格负实数。题面允许空根集与不连通图。",
+      "reviewer": "site-review-CorGcaPYroaH-9cMqmaoTstBWM8dQf1O596MwZghZfU",
+      "scope": "审核范围为第 6 题第一问在冻结稿给定的逐点弱比较与双向带标记同态取商下的必要条件。原论文以自然语言提问，具体比较和取商由冻结稿陈述。极小障碍分类属于第 6 题第二问。第 16–17 页 §6.3 的带权满射单调性有自己的一组假设。",
+      "source_statement": "Hossein Teimoori Faal 的 arXiv:2602.24151v1 印刷第 18 页 §7 开放问题第 6 题第一问询问最大负根能否在带标记图对上诱导与图同态相容的偏序。冻结稿的中英题面都把这一问具体化为保留所有逐点弱根比较所需的反对称性。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib 的复数基础、简单图团和有限集幂集模块。取商依赖同态的恒等与复合，根比较的数学解释依赖非零多项式的有限零点和实数到复数的嵌入。TrureTuring 只供归档的解答复用且固定在 837f9c718ae0607cf45876459311ba4677717d22。",
+    "domains": "A、B 遍历所有用有限编号表示的有限无向简单图及其任意标记集。y 是闭区间 [0,1] 上的实数，r、s 是严格负实数。团表达式在 ℂ 中求值，实数嵌入保留运算与等于零的真假。R 的两个参数是互有带标记同态的等价类。",
+    "nonvacuity": "单个未标记顶点给出多项式 1+x，最大负实根恒为 −1。未标记的两个孤立点给出 1+2x，因而单点图到两点图的根比较成立，反向失败。归档的两个带标记反例都有多项式 1+(5+y)x+(4+2y)x²，且在 x = −1/2 的值恒为 −1/2，在 x = 0 的值恒为 1。两图在区间每一点都有负实根，双向比较发生在不同商类之间。",
+    "preparer": "site-publication-4d868a45fdce9d3daf4e2a30b5df14d6580eea94",
+    "reviewer": "site-review-CorGcaPYroaH-9cMqmaoTstBWM8dQf1O596MwZghZfU",
+    "source_sha256": "3c0fddf5c3e8974f5c8da65939a6b579ec6b17f2b418ca17ba86e8a341404854",
+    "target_digest": "727b82a5a9b0027355d6b537f0388f9c3b1f2dc4346aff6ac2858f319c25fb5b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hossein Teimoori Faal"
+    ],
+    "locator": "arXiv:2602.24151v1, §7, Open Problems, item 6, first question (p. 18). Definition 2.1 and §2.3 (p. 4) specify the polynomial and root convention.",
+    "path": "README.md",
+    "prior_credit": "Teimoori Faal posed the question in the cited preprint. The pinned TrureTuring formalization gives two singleton-marked connected graphs with mutual root comparisons for all positive real parameters and no homomorphism in one direction. Their bivariate polynomials coincide, which also gives both comparisons at y = 0.",
+    "revision": "4d868a45fdce9d3daf4e2a30b5df14d6580eea94",
+    "sha256": "3c0fddf5c3e8974f5c8da65939a6b579ec6b17f2b418ca17ba86e8a341404854"
+  },
+  "source_digest": "3c0fddf5c3e8974f5c8da65939a6b579ec6b17f2b418ca17ba86e8a341404854",
+  "sources": {
+    "README.md": {
+      "sha256": "3c0fddf5c3e8974f5c8da65939a6b579ec6b17f2b418ca17ba86e8a341404854"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Clique\nimport Mathlib.Data.Finset.Powerset\n\nopen scoped BigOperators\n\nstructure FaalMarkedGraph where\n  order : ℕ\n  graph : SimpleGraph (Fin order)\n  mark : Finset (Fin order)\n\n/-- Evaluation of the bivariate clique polynomial, including the empty clique. -/\nnoncomputable def faalCliqueEval (A : FaalMarkedGraph) (x y : ℂ) : ℂ := by\n  classical\n  exact ∑ K ∈ (Finset.univ : Finset (Fin A.order)).powerset.filter\n    (fun K : Finset (Fin A.order) => A.graph.IsClique (K : Set (Fin A.order))),\n    x ^ K.card * y ^ (K ∩ A.mark).card\n\ndef faalRootedHom (A B : FaalMarkedGraph) : Prop :=\n  ∃ f : A.graph →g B.graph, ∀ v ∈ A.mark, f v ∈ B.mark\n\ndef faalRootedHomSetoid : Setoid FaalMarkedGraph where\n  r A B := faalRootedHom A B ∧ faalRootedHom B A\n  iseqv := by\n    constructor\n    · intro A\n      exact ⟨⟨SimpleGraph.Hom.id, fun _ hv => hv⟩, ⟨SimpleGraph.Hom.id, fun _ hv => hv⟩⟩\n    · rintro A B ⟨h, k⟩\n      exact ⟨k, h⟩\n    · rintro A B C ⟨⟨f, hf⟩, ⟨g, hg⟩⟩ ⟨⟨h, hh⟩, ⟨k, hk⟩⟩\n      exact ⟨⟨h.comp f, fun v hv => hh (f v) (hf v hv)⟩,\n        ⟨g.comp k, fun v hv => hg (k v) (hk v hv)⟩⟩\n\n/-- Compare the greatest negative real roots on the closed unit interval.\nAn empty set of negative zeros represents bottom. -/\ndef faalRootCompare (A B : FaalMarkedGraph) : Prop :=\n  ∀ y : ℝ, 0 ≤ y → y ≤ 1 →\n    ∀ r : ℝ, r < 0 → faalCliqueEval A (r : ℂ) (y : ℂ) = 0 →\n      ∃ s : ℝ, s < 0 ∧ faalCliqueEval B (s : ℂ) (y : ℂ) = 0 ∧ r ≤ s\n\ndef wishpool_target_prop : Prop :=\n  ∃ R : Quotient faalRootedHomSetoid → Quotient faalRootedHomSetoid → Prop,\n    (∀ a b, R a b → R b a → a = b) ∧\n    (∀ A B : FaalMarkedGraph, faalRootCompare A B →\n      R (Quotient.mk faalRootedHomSetoid A) (Quotient.mk faalRootedHomSetoid B))\n",
+    "state": "preparing",
+    "target_digest": "727b82a5a9b0027355d6b537f0388f9c3b1f2dc4346aff6ac2858f319c25fb5b"
+  },
+  "target_id": "proposition"
+}
